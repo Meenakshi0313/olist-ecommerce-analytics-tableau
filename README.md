@@ -1,82 +1,78 @@
-# Olist E-Commerce Executive BI Suite
+# Olist Brazilian E-Commerce Analytics Suite (SQL & Tableau)
 
-<p align="center">
-  <a href="#-executive-bi-dashboard-suite"><b>📊 View Dashboards</b></a> •
-  <a href="SQL_Scripts/02_Gold_Reporting_Views.sql"><b>💾 T-SQL Gold Views Script</b></a> •
-  <a href="Report_and_Dashboard/Olist_E-commerce_Analytics_Dashboard.pbix"><b>📦 Download .PBIX Model</b></a> •
-  <a href="Report_and_Dashboard/Olist_E-commerce_Analytics_Dashboard.pdf"><b>📄 View Compiled PDF</b></a> •
-  <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce"><b>💾 Source Dataset (Kaggle)</b></a>
-</p>
+[![Tableau Public](https://img.shields.io/badge/Tableau_Public-Interactive_Dashboard-E97627?style=for-the-badge&logo=tableau&logoColor=white)](<https://public.tableau.com/app/profile/meenakshi.singh1303/viz/Olist_Ecommerce_Analytics_17955963922620/SalesProductPerformance>)
+[![SQL](https://img.shields.io/badge/SQL-Medallion_Architecture-4E79A7?style=for-the-badge&logo=postgresql&logoColor=white)](#data-architecture--sql-pipeline)
 
----
+An end-to-end e-commerce business intelligence project analyzing ~100K orders from the Brazilian **Olist Marketplace** (`Sept '16` – `Oct '18`). The project pairs a structured **Medallion SQL pipeline** (Bronze, Silver, and Gold star-schema views) with a **4-page interactive Tableau dashboard suite** designed around executive KPIs, product & payment economics, delivery SLA performance, and regional seller dynamics.
 
-## 🚀 Project Overview
-
-This project transforms raw marketplace transaction data from Olist E-commerce into a multi-page, enterprise-grade Power BI Executive Suite. The solution bridges the gap between raw data engineering and executive data storytelling, providing critical insights into operational performance, customer sentiment distribution, geographic revenue drivers, and logistics supply chain bottlenecks.
-
-The final artifact empowers executive leadership to make fast, data-driven decisions regarding marketplace growth, vendor quality management, and delivery velocity mitigation.
-
-### 📈 Strategic Data Scoping & Cleaning Decisions
-
-* **Analysis Timeframe:** January 2017 – August 2018 *(Scoped out Q3/Q4 2016)*.
-* **Business Rationale:** Initial exploratory data analysis (EDA) in SQL revealed that the dataset's trailing 2016 months represented Olist's closed beta/launch phase. Transaction volumes were near zero, certain core operational tables were incomplete, and November 2016 contained zero records due to platform system migration.
-* **Impact:** To protect the mathematical integrity of Month-over-Month (MoM) trend calculations and prevent severe visual skewing on executive reporting pages, the operational scope was purposefully normalized to begin on January 1, 2017, capturing the stabilized growth phase of the marketplace.
+🔗 **[Explore the Live Interactive Dashboard on Tableau Public](<YOUR_TABLEAU_PUBLIC_URL>)**
 
 ---
 
-## 🏗️ Data Architecture & Star Schema
+## Key Business Insights
 
-To eliminate relational data fan-out, prevent item duplication, and optimize query performance for complex analytical DAX measures, the raw data tier was modeled into an optimized **Star Schema** utilizing custom T-SQL Views (serving as a high-performance Gold Layer).
-
-The structure establishes clean 1-to-many relationship boundaries running from isolated master dimension tables directly into a centralized transaction fact table.
-
-### Relational Schema Blueprint
-Below is the architectural blueprint of the dimensional model designed for this analytics suite:
-
-![Olist Star Schema Architecture](Assets/Olist_Data_Model.drawio.png)
-
-#### Schema Integrity Highlights:
-* **Central Transaction Fact (`v_FactOrderItems`):** Consolidates order-level entries, item pricing, and freight distributions while computing performance flags natively in SQL to reduce engine overhead.
-* **Granular Master Dimensions:** Standardized master lookups for customers, products, and sellers (`v_DimCustomer`, `v_DimProduct`, `v_DimSeller`) to enable multi-faceted slicing without duplicating metric tallies.
-* **Independent Time Intelligence (`v_DimDate`):** A custom generated chronological calendar using recursive CTE logic to guarantee seamless temporal reporting boundaries across all quarters and months.
+* **Marketplace Scale & Peak Growth:** Generated **$15.84M** in total revenue across **99.44K** orders (`$159.33` AOV), surging through 2017 to a **Nov '17** peak of **7,544** monthly orders with a **97.0%** order delivery completion rate and **4.09 / 5.0** average review score[cite: 20].
+* **Category & Payment Dynamics:** Product sales totaled **$13.59M** (`$120.65` avg. item price, **16.57%** freight-to-revenue ratio)[cite: 21]. **Health & Beauty** (`$1,258.68K`) and **Watches & Gifts** (`$1,205.01K`) led product revenue, while **Credit Card** dominated checkout volume—led by `1x (Full)` (`25.48%`) and `2–3x` (`22.92%`) installment plans[cite: 21].
+* **Delivery Speed Drives Customer Satisfaction:** Average total delivery time was **12.50 days** (**3.22 days** seller handling + **9.28 days** carrier transit) with an **8.11%** late delivery rate[cite: 22]. Customer review scores dropped sharply as transit slowed—from **4.44** (`1–5 Days Express`) and **4.35** (`6–10 Days Fast`) down to **2.65** (`26+ Days Severe Delay`) and **1.74** (`Undelivered`)[cite: 22].
+* **Regional Concentration & Fulfillment Split:** Marketplace activity across **96,096** unique customers and **3,095** active sellers was heavily concentrated in São Paulo (`$3,205.80K` seller city revenue)[cite: 23]. Nationally, **63.82%** of orders were cross-state (`36.18%` same-state local), while São Paulo led local fulfillment at **76.28%** same-state orders[cite: 23].
 
 ---
 
-## 📊 Executive BI Dashboard Suite
+## Dashboard Pages
 
-The interface is structured as a cohesive, high-density dashboard product featuring consistent typography, synchronized grid alignment, responsive color-coded visual alerts, and custom navigation layouts. 
+### 1. Executive Overview
+High-level marketplace health tracking Total Revenue, Total Orders, Average Order Value, On-Time Delivery Rate, and Average Review Score alongside monthly growth trends, order status breakdown, top 10 revenue categories, and review score distribution[cite: 20].
 
-Instead of cluttering the documentation layout, toggle the links below to expand the high-resolution production views of each reporting page:
+![Executive Overview](dashboards/01_executive_overview.png)
 
-| Page Name | Strategic Analytical Focus & Core Business Value | Interactive Visual Asset |
-| :--- | :--- | :--- |
-| **01. Central Navigation Hub** | Serves as a streamlined executive landing platform featuring modular curved navigation cards and synchronized dashboard entry gateways. | [🖼️ View Page Link](Assets/01_Home_Page.png) |
-| **02. Executive Strategic Suite** | Tracks macro-level enterprise health indicators including Gross Revenue growth trends, Target Attainment metrics, and Profitability Contribution matrix segments. | [🖼️ View Page Link](Assets/02_Executive_Strategic_Suite.png) |
-| **03. Logistics Intelligence** | Isolates shipping velocity metrics, monitors regional delivery transit bottlenecks, tracks SLA compliance drops, and correlates freight burdens against speed. | [🖼️ View Page Link](Assets/03_Logistics_Intelligence.png) |
-| **04. Ecosystem & Network Dynamics** | Maps marketplace scaling health by tracking active buyer/vendor concentration ratios, user retention velocities, and multidimensional customer satisfaction indexes. | [🖼️ View Page Link](Assets/04_Ecosystem_&_Network_Dynamics.png) |
-| **05. Product Portfolio Performance** | Automates catalog health scoring using specialized conditional formatting matrices to isolate low-rating/high-margin inventory exposure risks. | [🖼️ View Page Link](Assets/05_Product_Portfolio_Performance.png) |
+### 2. Sales & Product Performance
+Evaluates product revenue (`$13.59M`), item pricing, credit card installments (`3.51` avg.), freight-to-revenue burden (`16.57%`), package weight shipping tiers, payment installment mix, and top-performing product categories[cite: 21].
 
----
+![Sales & Product Performance](dashboards/02_sales_product_performance.png)
 
-## 🛠️ Technical Stack & Implementation Steps
+### 3. Logistics & SLA Operations
+Monitors end-to-end fulfillment speed (`12.50` total days, `3.22` handling days, `9.28` transit days), schedule variance (`+11.88` days early), monthly late-delivery trends, review score decay by delivery window, and state-level transit bottlenecks[cite: 22].
 
-1. **Data Engineering (SQL Server):** Authored robust DDL transformation scripts to isolate historical transactional periods (2017–2018), aggregate nested order payments/reviews via pre-compiled CTE blocks, and neutralize geolocation fan-out through prefix coordinate averaging.
-2. **Data Modeling (Power BI):** Deployed a strict Star Schema framework, configured custom unidirectional sorting filters, and created hidden logical keys to support seamless time-intelligence calculation routing.
-3. **Analytical DAX Engineering:** Developed performance-optimized business metrics including Pareto (80/20 rule) category classification, rolling transaction velocities, multi-criteria quota attainments, and dynamic color-alert triggers.
-4. **UI/UX & Product Design:** Engineered an immersive dark-themed executive interface using a strict alignment system, consistent margin grids, left-aligned slicer caption identifiers, and dynamic conditional visual states.
+![Logistics & SLA Operations](dashboards/03_logistics_sla_operations.png)
 
----
+### 4. Regional & Seller Marketplace
+Examines geographic concentration across **96,096** customers and **3,095** sellers, repeat customer rate (`3.03%`), same-state vs. interstate fulfillment split (`36.18%` local), top seller cities, state revenue footprint, and weekday vs. weekend order volume[cite: 23].
 
-## 📦 How to Explore the Model Locally
-
-The complete engineering scripts and compiled interactive models are open-source and hosted within this repository:
-* Browse the SQL optimization logic inside the `/SQL_Scripts/` folder.
-* Download the compiled **`Olist_Ecommerce_Analytics_Dashboard.pbix`** file inside the `/Report_and_Dashboard/` directory to inspect live DAX calculations, evaluation contexts, and model relationships within Power BI Desktop.
+![Regional & Seller Marketplace](dashboards/04_regional_seller_marketplace.png)
 
 ---
 
-**Author:** Meenakshi Singh  
+## Data Architecture & SQL Pipeline
 
-*Data Professional | SQL Engineering | Power BI Architecture*
+All raw Olist CSV tables were modeled in SQL using a **Medallion Architecture** before connecting to Tableau:
 
-*Portfolio Focus: Business Intelligence & Strategic Analytics*
+1. **Bronze Layer (`sql/01_bronze_raw_tables.sql`):** Raw ingestion tables preserving source schemas across orders, order items, payments, reviews, customers, sellers, products, and geolocation records.
+2. **Silver Layer (`sql/02_silver_cleaning_and_functions.sql`):** Data type standardization, null/outlier handling, delivery duration & SLA flag derivations, and a custom scalar function (`fn_to_title_case`) to normalize city and category names.
+3. **Gold Layer (`sql/03_gold_star_schema_views.sql`):** Analytics-ready star-schema views (`fact_orders`, `dim_customers`, `dim_sellers`, `dim_products`, and `dim_date`) powering the Tableau workbook.
+
+---
+
+## Dashboard Design & Engineering Highlights
+
+* **Unified Multi-Page UX:** Standardized `1200x900` canvas across all 4 tabs with custom navigation pills, 5 aligned KPI cards per page, and a collapsible `Show/Hide` filter drawer[cite: 16, 17, 20, 21, 22, 23].
+* **Context-Aware Filtering:** Configured global slicers (`Year`, `Customer State`, `Seller State`, `Product Category`, `Payment Type`, `SLA Status`, `Fulfillment Route`) using `All Values in Context` and targeted sheet exclusions so Top-10 rankings and LOD percentages remain accurate without collapsing single-dimension charts.
+* **Visual Consistency:** Built with a cohesive steel-blue (`#4E79A7`) and warm-orange (`#F28E2B`) color system, synchronized `MON 'YY` continuous timelines, and clean `Selected`-only trend labels[cite: 20, 21, 22, 23].
+
+---
+
+## Repository Structure
+
+```text
+olist-ecommerce-analytics-tableau/
+├── README.md
+├── sql/
+│   ├── 01_bronze_raw_tables.sql
+│   ├── 02_silver_cleaning_and_functions.sql
+│   └── 03_gold_star_schema_views.sql
+├── tableau/
+│   └── Olist_Ecommerce_Analytics.twbx
+└── dashboards/
+    ├── 01_executive_overview.png
+    ├── 02_sales_product_performance.png
+    ├── 03_logistics_sla_operations.png
+    └── 04_regional_seller_marketplace.png
