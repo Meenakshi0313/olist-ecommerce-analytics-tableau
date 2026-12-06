@@ -46,9 +46,10 @@ Examines geographic concentration across **96,096** customers and **3,095** sell
 
 All raw Olist CSV tables were modeled in SQL using a **Medallion Architecture** before connecting to Tableau:
 
-1. **Bronze Layer (`sql/01_bronze_raw_tables.sql`):** Raw ingestion tables preserving source schemas across orders, order items, payments, reviews, customers, sellers, products, and geolocation records.
-2. **Silver Layer (`sql/02_silver_cleaning_and_functions.sql`):** Data type standardization, null/outlier handling, delivery duration & SLA flag derivations, and a custom scalar function (`fn_to_title_case`) to normalize city and category names.
-3. **Gold Layer (`sql/03_gold_star_schema_views.sql`):** Analytics-ready star-schema views (`fact_orders`, `dim_customers`, `dim_sellers`, `dim_products`, and `dim_date`) powering the Tableau workbook.
+1. **Silver Table Definitions (`sql/01_ddl_silver_tables.sql`):** Creates standardized Silver layer tables with proper data types and constraints.
+2. **Custom Scalar Function (`sql/02_fn_to_title_case.sql`):** Defines `fn_to_title_case` to normalize city and product category strings into consistent Title Case.
+3. **Silver ETL Stored Procedure (`sql/03_proc_load_silver.sql`):** Truncates and loads cleansed, deduplicated, and enriched records from Bronze into Silver tables.
+4. **Gold Star-Schema Views (`sql/04_ddl_gold_views.sql`):** Exposes business-ready analytical views (`fact_orders`, `dim_customers`, `dim_sellers`, `dim_products`, and `dim_date`) directly to Tableau.
 
 ---
 
