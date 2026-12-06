@@ -5,7 +5,7 @@
 
 An end-to-end e-commerce business intelligence project analyzing ~100K orders from the Brazilian **Olist Marketplace** (`Sept '16` – `Oct '18`). The project pairs a structured **Medallion SQL pipeline** (Bronze, Silver, and Gold star-schema views) with a **4-page interactive Tableau dashboard suite** designed around executive KPIs, product & payment economics, delivery SLA performance, and regional seller dynamics.
 
-🔗 **[Explore the Live Interactive Dashboard on Tableau Public](<YOUR_TABLEAU_PUBLIC_URL>)**
+🔗 **[Explore the Live Interactive Dashboard on Tableau Public](<https://public.tableau.com/app/profile/meenakshi.singh1303/viz/Olist_Ecommerce_Analytics_17955963922620/SalesProductPerformance>)**
 
 ---
 
