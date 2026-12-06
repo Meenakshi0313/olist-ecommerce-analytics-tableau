@@ -67,9 +67,10 @@ All raw Olist CSV tables were modeled in SQL using a **Medallion Architecture** 
 olist-ecommerce-analytics-tableau/
 ├── README.md
 ├── sql/
-│   ├── 01_bronze_raw_tables.sql
-│   ├── 02_silver_cleaning_and_functions.sql
-│   └── 03_gold_star_schema_views.sql
+│   ├── 01_ddl_silver_tables.sql
+│   ├── 02_fn_to_title_case.sql
+│   ├── 03_proc_load_silver.sql
+│   └── 04_ddl_gold_views.sql
 ├── tableau/
 │   └── Olist_Ecommerce_Analytics.twbx
 └── dashboards/
