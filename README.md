@@ -92,11 +92,13 @@ All raw Olist CSV tables were modeled in T-SQL using a **Medallion Architecture*
 ---
 
 ## 📂 Repository Structure
-├──  dashboards/
-│    ├── 01_executive_overview.png
-│    ├── 02_sales_product_performance.png
+
+```text
+├── dashboards/
+│   ├── 01_executive_overview.png
+│   ├── 02_sales_product_performance.png
 │   ├── 03_logistics_sla_operations.png
-│    └── 04_regional_seller_marketplace.png
+│   └── 04_regional_seller_marketplace.png
 ├── sql/
 │   ├── 01_ddl_silver_tables.sql
 │   ├── 02_fn_to_title_case.sql
@@ -105,5 +107,6 @@ All raw Olist CSV tables were modeled in T-SQL using a **Medallion Architecture*
 ├── tableau/
 │   └── Olist_Ecommerce_Analytics.twbx
 ├── LICENSE
-├── README.md
+└── README.md
+```
 
