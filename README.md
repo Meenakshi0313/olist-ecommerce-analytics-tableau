@@ -27,7 +27,7 @@ An end-to-end e-commerce business intelligence project analyzing ~100K orders fr
 <summary>🔍 Click here to view Executive Overview Dashboard</summary>
 <br>
 
-![Executive Overview](dashboards/01_executive_overview.png)
+![Executive Overview](images/01_executive_overview.png)
 
 </details>
 
@@ -40,7 +40,7 @@ An end-to-end e-commerce business intelligence project analyzing ~100K orders fr
 <summary>🔍 Click here to view Sales & Product Performance Dashboard</summary>
 <br>
 
-![Sales & Product Performance](dashboards/02_sales_product_performance.png)
+![Sales & Product Performance](images/02_sales_product_performance.png)
 
 </details>
 
@@ -53,7 +53,7 @@ An end-to-end e-commerce business intelligence project analyzing ~100K orders fr
 <summary>🔍 Click here to view Logistics & SLA Operations Dashboard</summary>
 <br>
 
-![Logistics & SLA Operations](dashboards/03_logistics_sla_operations.png)
+![Logistics & SLA Operations](images/03_logistics_sla_operations.png)
 
 </details>
 
@@ -66,7 +66,7 @@ An end-to-end e-commerce business intelligence project analyzing ~100K orders fr
 <summary>🔍 Click here to view Regional & Seller Marketplace Dashboard</summary>
 <br>
 
-![Regional & Seller Marketplace](dashboards/04_regional_seller_marketplace.png)
+![Regional & Seller Marketplace](images/04_regional_seller_marketplace.png)
 
 </details>
 
