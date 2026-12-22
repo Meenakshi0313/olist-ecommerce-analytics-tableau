@@ -2,6 +2,7 @@
 
 [![Tableau Public](https://img.shields.io/badge/Tableau_Public-Interactive_Dashboard-E97627?style=for-the-badge&logo=tableau&logoColor=white)](<https://public.tableau.com/app/profile/meenakshi.singh1303/viz/Olist_Ecommerce_Analytics_17955963922620/ExecutiveOverview>)
 [![SQL](https://img.shields.io/badge/SQL-Medallion_Architecture-4E79A7?style=for-the-badge&logo=postgresql&logoColor=white)](sql/)
+[![Case Study](https://img.shields.io/badge/Case%20Study-View%20Summary-2C3E50?style=for-the-badge&logo=readme&logoColor=white)](images/case-study-olist.png)
 
 An end-to-end e-commerce business intelligence project analyzing ~100K orders from the Brazilian **Olist Marketplace** (`Sept '16` – `Oct '18`). The project pairs a structured **Medallion SQL pipeline** (`sql/`) with a **4-page interactive Tableau dashboard suite** designed around executive KPIs, product & payment economics, delivery SLA performance, and regional seller dynamics.
 
@@ -27,7 +28,7 @@ An end-to-end e-commerce business intelligence project analyzing ~100K orders fr
 <summary>🔍 Click here to view Executive Overview Dashboard</summary>
 <br>
 
-![Executive Overview](dashboards/01_executive_overview.png)
+![Executive Overview](images/01_executive_overview.png)
 
 </details>
 
@@ -40,7 +41,7 @@ An end-to-end e-commerce business intelligence project analyzing ~100K orders fr
 <summary>🔍 Click here to view Sales & Product Performance Dashboard</summary>
 <br>
 
-![Sales & Product Performance](dashboards/02_sales_product_performance.png)
+![Sales & Product Performance](images/02_sales_product_performance.png)
 
 </details>
 
@@ -53,7 +54,7 @@ An end-to-end e-commerce business intelligence project analyzing ~100K orders fr
 <summary>🔍 Click here to view Logistics & SLA Operations Dashboard</summary>
 <br>
 
-![Logistics & SLA Operations](dashboards/03_logistics_sla_operations.png)
+![Logistics & SLA Operations](images/03_logistics_sla_operations.png)
 
 </details>
 
@@ -66,7 +67,7 @@ An end-to-end e-commerce business intelligence project analyzing ~100K orders fr
 <summary>🔍 Click here to view Regional & Seller Marketplace Dashboard</summary>
 <br>
 
-![Regional & Seller Marketplace](dashboards/04_regional_seller_marketplace.png)
+![Regional & Seller Marketplace](images/04_regional_seller_marketplace.png)
 
 </details>
 
