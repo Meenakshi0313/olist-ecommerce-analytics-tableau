@@ -68,10 +68,10 @@ An end-to-end e-commerce business intelligence project analyzing **99.44K orders
 
 All raw Olist CSV tables were modeled in T-SQL using a **Medallion Architecture** before connecting to Tableau (view all scripts in `sql/`):
 
-1. **Silver Table Definitions (`sql/01_ddl_silver_tables.sql`):** Creates standardized Silver layer tables with proper data types and constraints.
-2. **Custom Scalar Function (`sql/02_fn_to_title_case.sql`):** Defines `fn_to_title_case` to normalize city and product category strings into consistent Title Case.
-3. **Silver ETL Stored Procedure (`sql/03_proc_load_silver.sql`):** Truncates and loads cleansed, deduplicated, and enriched records from Bronze into Silver tables.
-4. **Gold Star-Schema Views (`sql/04_ddl_gold_views.sql`):** Exposes business-ready analytical views (`fact_orders`, `dim_customers`, `dim_sellers`, `dim_products`, and `dim_date`) directly to Tableau.
+1. **Silver Table Definitions** (`sql/01_ddl_silver_tables.sql`): Creates standardized Silver layer tables with proper data types and constraints.
+2. **Silver ETL Stored Procedure** (`sql/02_proc_load_silver.sql`): Truncates and loads cleansed, deduplicated, and enriched records from Bronze into Silver tables.
+3. **Custom Scalar Function** (`sql/03_fn_to_title_case.sql`): Defines `fn_to_title_case` to normalize city and product category strings into consistent Title Case.
+4. **Gold Star-Schema Views** (`sql/04_ddl_gold_views.sql`): Exposes business-ready analytical views (`fact_orders`, `dim_customers`, `dim_sellers`, `dim_products`, and `dim_date`) directly to Tableau.
 
 ---
 
@@ -95,10 +95,11 @@ All raw Olist CSV tables were modeled in T-SQL using a **Medallion Architecture*
 │   └── 04_regional_seller_marketplace.png
 ├── sql/
 │   ├── 01_ddl_silver_tables.sql
-│   ├── 02_proc_load_silver.sql 
+│   ├── 02_proc_load_silver.sql
 │   ├── 03_fn_to_title_case.sql
 │   └── 04_ddl_gold_views.sql
 ├── tableau/
 │   └── Olist_Ecommerce_Analytics.twbx
 ├── LICENSE
 └── README.md
+'''
