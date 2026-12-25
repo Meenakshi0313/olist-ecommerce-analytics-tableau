@@ -1,26 +1,39 @@
+/*
+===============================================================================
+Olist E-Commerce Analytics - Gold Layer DDL Views
+Database: olist_analytics
+Schema:   gold
+Views:    dim_customers, dim_sellers, dim_products, dim_date, fact_orders
+Grain:    Dimensions are entity/date grain; fact_orders is order-item grain
+          (LEFT JOINs items; pre-aggregates payments & reviews per order_id).
+===============================================================================
+*/
+
 USE olist_analytics;
 GO
 
--- Ensure gold schema exists
 IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'gold')
 BEGIN
     EXEC('CREATE SCHEMA gold');
 END;
 GO
 
-/* ============================================================================
-   1. gold.dim_customers
-      - Renames customer_state -> customer_state_code
-      - Adds full state name -> customer_state
-      - Joins zip-level latitude & longitude
-   ============================================================================ */
+-- 1. Gold Dimension: Customers
 CREATE OR ALTER VIEW gold.dim_customers AS
+WITH geo_dedup AS (
+    SELECT
+        geolocation_zip_code_prefix,
+        AVG(CAST(geolocation_lat AS FLOAT)) AS geolocation_lat,
+        AVG(CAST(geolocation_lng AS FLOAT)) AS geolocation_lng
+    FROM silver.olist_geolocation_dataset
+    GROUP BY geolocation_zip_code_prefix
+)
 SELECT
     c.customer_id,
     c.customer_unique_id,
     c.customer_zip_code_prefix,
     gold.fn_to_title_case(c.customer_city) AS customer_city,
-    c.customer_state AS customer_state_code,
+    UPPER(LTRIM(RTRIM(c.customer_state))) AS customer_state_code,
     CASE UPPER(LTRIM(RTRIM(c.customer_state)))
         WHEN 'AC' THEN 'Acre'
         WHEN 'AL' THEN 'Alagoas'
@@ -49,27 +62,30 @@ SELECT
         WHEN 'SP' THEN 'São Paulo'
         WHEN 'SE' THEN 'Sergipe'
         WHEN 'TO' THEN 'Tocantins'
-        ELSE c.customer_state
+        ELSE NULLIF(UPPER(LTRIM(RTRIM(c.customer_state))), '')
     END AS customer_state,
     g.geolocation_lat AS customer_lat,
     g.geolocation_lng AS customer_lng
 FROM silver.olist_customers_dataset c
-LEFT JOIN silver.olist_geolocation_dataset g
+LEFT JOIN geo_dedup g
     ON c.customer_zip_code_prefix = g.geolocation_zip_code_prefix;
 GO
 
-/* ============================================================================
-   2. gold.dim_sellers
-      - Renames seller_state -> seller_state_code
-      - Adds full state name -> seller_state
-      - Joins zip-level latitude & longitude
-   ============================================================================ */
+-- 2. Gold Dimension: Sellers
 CREATE OR ALTER VIEW gold.dim_sellers AS
+WITH geo_dedup AS (
+    SELECT
+        geolocation_zip_code_prefix,
+        AVG(CAST(geolocation_lat AS FLOAT)) AS geolocation_lat,
+        AVG(CAST(geolocation_lng AS FLOAT)) AS geolocation_lng
+    FROM silver.olist_geolocation_dataset
+    GROUP BY geolocation_zip_code_prefix
+)
 SELECT
     s.seller_id,
     s.seller_zip_code_prefix,
     gold.fn_to_title_case(s.seller_city) AS seller_city,
-    s.seller_state AS seller_state_code,
+    UPPER(LTRIM(RTRIM(s.seller_state))) AS seller_state_code,
     CASE UPPER(LTRIM(RTRIM(s.seller_state)))
         WHEN 'AC' THEN 'Acre'
         WHEN 'AL' THEN 'Alagoas'
@@ -98,21 +114,16 @@ SELECT
         WHEN 'SP' THEN 'São Paulo'
         WHEN 'SE' THEN 'Sergipe'
         WHEN 'TO' THEN 'Tocantins'
-        ELSE s.seller_state
+        ELSE NULLIF(UPPER(LTRIM(RTRIM(s.seller_state))), '')
     END AS seller_state,
     g.geolocation_lat AS seller_lat,
     g.geolocation_lng AS seller_lng
 FROM silver.olist_sellers_dataset s
-LEFT JOIN silver.olist_geolocation_dataset g
+LEFT JOIN geo_dedup g
     ON s.seller_zip_code_prefix = g.geolocation_zip_code_prefix;
 GO
 
-/* ============================================================================
-   3. gold.dim_products
-      - Joins English category translations (with fallback for unmapped names)
-      - Fixes spelling: product_name_lenght -> product_name_length,
-                        product_description_lenght -> product_description_length
-   ============================================================================ */
+-- 3. Gold Dimension: Products
 CREATE OR ALTER VIEW gold.dim_products AS
 SELECT
     p.product_id,
@@ -137,11 +148,7 @@ LEFT JOIN silver.product_category_name_translation t
     ON p.product_category_name = t.product_category_name;
 GO
 
-/* ============================================================================
-   4. gold.dim_date
-      - Dynamically spans actual order purchase range (2016-09-04 to 2018-10-17)
-      - Excludes empty 2019-2020 outlier shipping_limit_date years
-   ============================================================================ */
+-- 4. Gold Dimension: Date
 CREATE OR ALTER VIEW gold.dim_date AS
 WITH bounds AS (
     SELECT
@@ -151,7 +158,7 @@ WITH bounds AS (
     WHERE order_purchase_timestamp IS NOT NULL
 ),
 tally AS (
-    SELECT TOP (1000)
+    SELECT TOP (5000)
         ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) - 1 AS n
     FROM sys.all_objects a
     CROSS JOIN sys.all_objects b
@@ -176,20 +183,15 @@ JOIN tally t
     ON DATEADD(DAY, t.n, b.min_date) <= b.max_date;
 GO
 
-/* ============================================================================
-   5. gold.fact_orders
-      - Anchored on orders (LEFT JOIN items) so canceled/unavailable orders stay
-      - Pre-aggregates payments and reviews at order_id grain to avoid fan-out
-      - Includes delivery duration & SLA flags
-   ============================================================================ */
+-- 5. Gold Fact: Orders (Order-Item Grain)
 CREATE OR ALTER VIEW gold.fact_orders AS
 WITH payment_agg AS (
     SELECT
         order_id,
-        SUM(payment_value)          AS total_order_payment_value,
-        MAX(payment_installments)   AS max_payment_installments,
-        COUNT(*)                    AS payment_count,
-        MIN(payment_type)           AS primary_payment_type
+        SUM(payment_value)        AS total_order_payment_value,
+        MAX(payment_installments) AS max_payment_installments,
+        COUNT(*)                  AS payment_count,
+        MIN(payment_type)         AS primary_payment_type
     FROM silver.olist_order_payments_dataset
     GROUP BY order_id
 ),
@@ -212,7 +214,7 @@ SELECT
     oi.product_id,
     oi.seller_id,
     o.order_status,
-    CAST(o.order_purchase_timestamp AS DATE)    AS order_purchase_date,
+    CAST(o.order_purchase_timestamp AS DATE)              AS order_purchase_date,
     o.order_purchase_timestamp,
     o.order_approved_at,
     o.order_delivered_carrier_date,
@@ -222,21 +224,19 @@ SELECT
     CASE
         WHEN o.order_delivered_customer_date IS NOT NULL
             THEN DATEDIFF(DAY, o.order_purchase_timestamp, o.order_delivered_customer_date)
-        ELSE NULL
-    END                                         AS actual_delivery_days,
+    END                                                   AS actual_delivery_days,
     CASE
         WHEN o.order_delivered_customer_date IS NOT NULL
          AND o.order_estimated_delivery_date IS NOT NULL
             THEN DATEDIFF(DAY, o.order_delivered_customer_date, o.order_estimated_delivery_date)
-        ELSE NULL
-    END                                         AS days_early_or_late,
+    END                                                   AS days_early_or_late,
     CASE
         WHEN o.order_delivered_customer_date IS NULL THEN NULL
         WHEN o.order_delivered_customer_date > o.order_estimated_delivery_date THEN 1
         ELSE 0
-    END                                         AS is_late_delivery,
-    COALESCE(oi.price, 0)                       AS price,
-    COALESCE(oi.freight_value, 0)               AS freight_value,
+    END                                                   AS is_late_delivery,
+    COALESCE(oi.price, 0)                                 AS price,
+    COALESCE(oi.freight_value, 0)                         AS freight_value,
     COALESCE(oi.price, 0) + COALESCE(oi.freight_value, 0) AS total_item_value,
     p.total_order_payment_value,
     p.max_payment_installments,
