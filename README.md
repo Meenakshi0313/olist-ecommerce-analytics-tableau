@@ -2,7 +2,6 @@
 
 [![Tableau Public](https://img.shields.io/badge/Tableau_Public-Interactive_Dashboard-E97627?style=for-the-badge&logo=tableau&logoColor=white)](https://public.tableau.com/app/profile/meenakshi.singh1303/viz/Olist_Ecommerce_Analytics_17955963922620/ExecutiveOverview)
 [![T-SQL](https://img.shields.io/badge/SQL_Server-T--SQL-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](sql/)
-[![Architecture](https://img.shields.io/badge/Architecture-Medallion-4E79A7?style=for-the-badge)]()
 [![Case Study](https://img.shields.io/badge/Case_Study-View_Summary-334155?style=for-the-badge)](images/case-study-olist.png)
 
 An end-to-end e-commerce business intelligence project analyzing **99.44K orders** from the Brazilian **Olist Marketplace** (Sept '16 – Oct '18). The project pairs a structured **Medallion SQL pipeline** (`sql/`) with a **4-page interactive Tableau dashboard suite** designed around executive KPIs, product & payment economics, delivery SLA performance, and regional seller dynamics.
