@@ -1,4 +1,15 @@
+/*
+===============================================================================
+Function: gold.fn_to_title_case
+Purpose:  Normalizes whitespace and converts text to Title Case (capitalizing
+          after spaces, hyphens, apostrophes, and slashes) for Gold views.
+===============================================================================
+*/
 USE olist_analytics;
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'gold')
+    EXEC('CREATE SCHEMA gold');
 GO
 
 CREATE OR ALTER FUNCTION gold.fn_to_title_case (@input NVARCHAR(255))
@@ -7,7 +18,6 @@ AS
 BEGIN
     IF @input IS NULL RETURN NULL;
 
-    -- Collapse repeated spaces and trim
     DECLARE @result NVARCHAR(255) = LTRIM(RTRIM(LOWER(@input)));
     WHILE CHARINDEX(N'  ', @result) > 0
         SET @result = REPLACE(@result, N'  ', N' ');
@@ -29,4 +39,3 @@ BEGIN
     RETURN @result;
 END;
 GO
-
