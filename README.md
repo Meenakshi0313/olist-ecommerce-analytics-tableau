@@ -102,4 +102,4 @@ All raw Olist CSV tables were modeled in T-SQL using a **Medallion Architecture*
 │   └── Olist_Ecommerce_Analytics.twbx
 ├── LICENSE
 └── README.md
-'''
+
